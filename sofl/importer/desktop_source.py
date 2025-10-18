@@ -17,7 +17,6 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-import os
 import shlex
 import shutil
 import subprocess
@@ -27,9 +26,9 @@ from typing import NamedTuple
 from gi.repository import GLib, Gtk
 
 from sofl import shared
-from sofl.game import Game
 from sofl.game_factory import GameFactory
 from sofl.importer.source import Source, SourceIterable
+from sofl.shared import _
 
 
 class DesktopSourceIterable(SourceIterable):

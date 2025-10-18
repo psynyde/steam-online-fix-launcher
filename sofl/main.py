@@ -22,46 +22,45 @@ import lzma
 import os
 import shlex
 import sys
-from time import time
-from typing import Any, Optional
-from urllib.parse import quote
+from time import time  # noqa: E402
+from typing import Any, Optional  # noqa: E402
+from urllib.parse import quote  # noqa: E402
 
 import gi
+from sofl.shared import _  # noqa: E402
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
 # pylint: disable=wrong-import-position
-from gi.repository import Adw, Gio, GLib, Gtk
+from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
-from sofl import shared
-from sofl.details_dialog import DetailsDialog
-from sofl.game import Game
-from sofl.game_factory import GameFactory
-from sofl.importer.bottles_source import BottlesSource
-from sofl.importer.desktop_source import DesktopSource
-from sofl.importer.flatpak_source import FlatpakSource
-from sofl.importer.heroic_source import HeroicSource
-from sofl.importer.importer import Importer  # yo dawg
-from sofl.importer.itch_source import ItchSource
-from sofl.importer.legendary_source import LegendarySource
-from sofl.importer.lutris_source import LutrisSource
-from sofl.importer.retroarch_source import RetroarchSource
-from sofl.importer.steam_source import SteamSource
+from sofl import shared  # noqa: E402
+from sofl.details_dialog import DetailsDialog  # noqa: E402
+from sofl.game_factory import GameFactory  # noqa: E402
+from sofl.importer.bottles_source import BottlesSource  # noqa: E402
+from sofl.importer.desktop_source import DesktopSource  # noqa: E402
+from sofl.importer.flatpak_source import FlatpakSource  # noqa: E402
+from sofl.importer.heroic_source import HeroicSource  # noqa: E402
+from sofl.importer.importer import Importer  # yo dawg  # noqa: E402
+from sofl.importer.itch_source import ItchSource  # noqa: E402
+from sofl.importer.legendary_source import LegendarySource  # noqa: E402
+from sofl.importer.lutris_source import LutrisSource  # noqa: E402
+from sofl.importer.retroarch_source import RetroarchSource  # noqa: E402
+from sofl.importer.steam_source import SteamSource  # noqa: E402
 
 # Import required for access to class through globals() in get_source_name method
-from sofl.importer.onlinefix_source import OnlineFixSource
-from sofl.logging.setup import log_system_info, setup_logging
-from sofl.preferences import SOFLPreferences
-from sofl.store.managers.cover_manager import CoverManager
-from sofl.store.managers.display_manager import DisplayManager
-from sofl.store.managers.file_manager import FileManager
-from sofl.store.managers.sgdb_manager import SgdbManager
-from sofl.store.managers.steam_api_manager import SteamAPIManager
-from sofl.store.store import Store
-from sofl.utils.run_executable import run_executable
-from sofl.window import SOFLWindow
-from sofl.dialogs.install_dialog import InstallDialog
+from sofl.logging.setup import log_system_info, setup_logging  # noqa: E402
+from sofl.preferences import SOFLPreferences  # noqa: E402
+from sofl.store.managers.cover_manager import CoverManager  # noqa: E402
+from sofl.store.managers.display_manager import DisplayManager  # noqa: E402
+from sofl.store.managers.file_manager import FileManager  # noqa: E402
+from sofl.store.managers.sgdb_manager import SgdbManager  # noqa: E402
+from sofl.store.managers.steam_api_manager import SteamAPIManager  # noqa: E402
+from sofl.store.store import Store  # noqa: E402
+from sofl.utils.run_executable import run_executable  # noqa: E402
+from sofl.window import SOFLWindow  # noqa: E402
+from sofl.dialogs.install_dialog import InstallDialog  # noqa: E402
 
 if sys.platform.startswith("darwin"):
     from AppKit import NSApp  # type: ignore

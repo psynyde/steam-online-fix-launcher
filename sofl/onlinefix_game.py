@@ -22,7 +22,6 @@ import os
 import shutil
 from pathlib import Path
 from time import time
-from typing import Any, Optional
 
 from gi.repository import Adw
 

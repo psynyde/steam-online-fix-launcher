@@ -1,6 +1,5 @@
 # Temporary shared.py for testing
 from enum import IntEnum, auto
-from os import getenv
 from pathlib import Path
 
 

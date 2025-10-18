@@ -67,6 +67,7 @@ programfiles32_dir = Path(getenv("programfiles(x86)") or r"C:\Program Files (x86
 
 app_support_dir = home / "Library" / "Application Support"
 
+scale_factor = 1
 try:
     scale_factor = max(
         monitor.get_scale_factor()
@@ -74,8 +75,8 @@ try:
     )
 except AttributeError:  # If shared.py is imported by the search provider
     pass
-else:
-    image_size = (200 * scale_factor, 300 * scale_factor)
+
+image_size = (200 * scale_factor, 300 * scale_factor)
 
 # pylint: disable=invalid-name
 win = None
@@ -83,3 +84,18 @@ importer = None
 import_time = None
 store = None
 log_files = []
+
+import gettext
+import locale
+import os
+
+# Set up gettext
+
+locale.setlocale(locale.LC_ALL, "")
+
+gettext.bindtextdomain("sofl", os.path.join(os.path.dirname(__file__), "..", "po"))
+
+gettext.textdomain("sofl")
+
+_ = gettext.gettext
+ngettext = gettext.ngettext

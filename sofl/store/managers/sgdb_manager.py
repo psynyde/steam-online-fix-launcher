@@ -27,6 +27,7 @@ from sofl.store.managers.async_manager import AsyncManager
 from sofl.store.managers.cover_manager import CoverManager
 from sofl.store.managers.steam_api_manager import SteamAPIManager
 from sofl.utils.steamgriddb import SgdbAuthError, SgdbHelper
+from sofl.shared import _
 
 
 class SgdbManager(AsyncManager):

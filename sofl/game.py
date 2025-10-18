@@ -17,23 +17,14 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-import shlex
 from pathlib import Path
-from time import time
 from typing import Any, Optional
-import shutil
-import os
-import logging
 
 from gi.repository import Adw, GObject, Gtk
 
 from sofl import shared
 from sofl.game_cover import GameCover
 from sofl.game_data import GameData
-from sofl.utils.run_executable import run_executable
-from sofl.utils.create_dialog import create_dialog
-
-from gettext import gettext as _
 
 
 # pylint: disable=too-many-instance-attributes

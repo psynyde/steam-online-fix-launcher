@@ -27,6 +27,7 @@ from sofl.game import Game
 from sofl.game_cover import GameCover
 from sofl.utils.relative_date import relative_date
 from gi.repository import Adw, Gio, GLib, Gtk, Pango
+from sofl.shared import _
 
 
 @Gtk.Template(resource_path=shared.PREFIX + "/gtk/window.ui")

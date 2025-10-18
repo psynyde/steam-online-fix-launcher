@@ -28,13 +28,13 @@ from typing import NamedTuple
 
 from sofl import shared
 from sofl.errors.friendly_error import FriendlyError
-from sofl.game import Game
 from sofl.game_factory import GameFactory
 from sofl.importer.location import (
     Location,
     LocationSubPath,
     UnresolvableLocationError,
 )
+from sofl.shared import _
 from sofl.importer.source import Source, SourceIterable
 from sofl.importer.steam_source import SteamSource
 

@@ -52,6 +52,6 @@ class SteamAPIManager(AsyncManager):
         try:
             online_data = self.steam_api_helper.get_api_data(appid=appid)
         except (SteamNotAGameError, SteamGameNotFoundError):
-            game.update_values({"blacklisted": True})
+            game.data.update_values({"blacklisted": True})
         else:
-            game.update_values(online_data)
+            game.data.update_values(online_data)

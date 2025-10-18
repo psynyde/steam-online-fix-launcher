@@ -24,11 +24,11 @@ from pathlib import Path
 from typing import Iterable, NamedTuple
 
 from sofl import shared
-from sofl.game import Game
 from sofl.game_factory import GameFactory
 from sofl.importer.location import Location, LocationSubPath
 from sofl.importer.source import SourceIterable, URLExecutableSource
 from sofl.utils.steam import SteamFileHelper, SteamInvalidManifestError
+from sofl.shared import _
 
 
 class SteamSourceIterable(SourceIterable):

@@ -19,7 +19,6 @@
 
 # pyright: reportAssignmentType=none
 
-import shlex
 from pathlib import Path
 from sys import platform
 from time import time

@@ -23,7 +23,6 @@ from json import JSONDecodeError
 from typing import NamedTuple
 
 from sofl import shared
-from sofl.game import Game
 from sofl.game_factory import GameFactory
 from sofl.importer.location import Location, LocationSubPath
 from sofl.importer.source import (
@@ -31,6 +30,7 @@ from sofl.importer.source import (
     SourceIterable,
     SourceIterationResult,
 )
+from sofl.shared import _
 
 
 class LegendarySourceIterable(SourceIterable):

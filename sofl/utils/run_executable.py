@@ -20,7 +20,6 @@
 import logging
 import os
 import subprocess
-from shlex import quote
 
 from sofl.utils.path_utils import normalize_executable_path
 
@@ -50,7 +49,9 @@ def run_executable(executable) -> None:
                     cwd=shared.home,
                     shell=False,
                     start_new_session=True,
-                    creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,  # type: ignore
+                    creationflags=subprocess.CREATE_NEW_PROCESS_GROUP
+                    if os.name == "nt"
+                    else 0,  # type: ignore
                 )
                 return
         except ValueError:

@@ -32,6 +32,9 @@ from sofl.importer.location import UnresolvableLocationError
 from sofl.importer.source import Source
 from sofl.store.managers.async_manager import AsyncManager
 from sofl.store.pipeline import Pipeline
+from sofl.shared import _
+
+from sofl.shared import ngettext
 
 
 # pylint: disable=too-many-instance-attributes
@@ -136,9 +139,11 @@ class Importer(ErrorProducer):
             task = Gio.Task.new(None, None, self.source_callback, (source,))
             self.n_source_tasks_created += 1
             task.run_in_thread(
-                lambda _task, _obj, _data, _cancellable, src=source: self.source_task_thread_func(
-                    (src,)
-                )
+                lambda _task,
+                _obj,
+                _data,
+                _cancellable,
+                src=source: self.source_task_thread_func((src,))
             )
 
     # Workaround: Adw bug: Dialog won't close if closed too soon after opening

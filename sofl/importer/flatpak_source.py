@@ -24,10 +24,10 @@ from typing import NamedTuple
 from gi.repository import GLib, Gtk
 
 from sofl import shared
-from sofl.game import Game
 from sofl.game_factory import GameFactory
 from sofl.importer.location import Location, LocationSubPath
 from sofl.importer.source import ExecutableFormatSource, SourceIterable
+from sofl.shared import _
 
 
 class FlatpakSourceIterable(SourceIterable):

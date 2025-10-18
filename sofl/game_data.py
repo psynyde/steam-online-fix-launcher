@@ -20,14 +20,13 @@
 import shlex
 from pathlib import Path
 from time import time
-from typing import Any, Optional, Callable
+from typing import Any, Optional
 
 from gi.repository import GObject
 
 from sofl import shared
 from sofl.utils.run_executable import run_executable
 
-from sofl.utils.path_utils import normalize_executable_path
 
 from gettext import gettext as _
 

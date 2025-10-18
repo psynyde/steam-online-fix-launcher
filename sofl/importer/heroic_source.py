@@ -28,7 +28,6 @@ from pathlib import Path
 from typing import Iterable, NamedTuple, Optional, TypedDict
 
 from sofl import shared
-from sofl.game import Game
 from sofl.game_factory import GameFactory
 from sofl.importer.location import Location, LocationSubPath
 from sofl.importer.source import (
@@ -36,6 +35,7 @@ from sofl.importer.source import (
     SourceIterationResult,
     URLExecutableSource,
 )
+from sofl.shared import _
 
 
 def path_json_load(path: Path):

@@ -22,9 +22,8 @@ import re
 import logging
 import subprocess
 import rarfile
-import shutil
 from pathlib import Path
-from typing import Callable, Optional, Tuple, Dict, Any, List
+from typing import Callable, Optional, Tuple
 
 from gi.repository import GLib
 
@@ -83,7 +82,7 @@ class OnlineFixInstaller:
         try:
             # Try to get the value if the key exists
             shared.schema.get_string("online-fix-install-path")
-        except GLib.Error as e:
+        except GLib.Error:
             # If the key doesn't exist, set the default value
             default_path = str(Path(shared.home) / "Games" / "Online-Fix")
             shared.schema.set_string("online-fix-install-path", default_path)
@@ -256,7 +255,7 @@ class OnlineFixInstaller:
                 if match:
                     percent = int(match.group(1))
                     if percent != last_progress and progress_callback:
-                        file_info = line.strip()
+                        line.strip()
                         # Notify about progress
                         progress_callback(percent / 100.0, f"Extracting: {percent}%")
                         last_progress = percent

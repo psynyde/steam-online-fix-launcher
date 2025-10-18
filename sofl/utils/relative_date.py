@@ -21,6 +21,7 @@ from datetime import datetime
 from typing import Any
 
 from gi.repository import GLib
+from sofl.shared import _
 
 
 def relative_date(timestamp: int) -> Any:  # pylint: disable=too-many-return-statements

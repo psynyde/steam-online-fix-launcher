@@ -20,6 +20,7 @@
 from typing import Optional
 
 from gi.repository import Adw, Gtk
+from sofl.shared import _
 
 
 def create_dialog(

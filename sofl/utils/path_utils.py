@@ -2,7 +2,6 @@
 
 from pathlib import Path
 import shlex
-from typing import Any
 
 
 def normalize_executable_path(executable_str) -> Path:

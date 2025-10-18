@@ -24,10 +24,10 @@ from typing import NamedTuple
 import yaml
 
 from sofl import shared
-from sofl.game import Game
 from sofl.game_factory import GameFactory
 from sofl.importer.location import Location, LocationSubPath
 from sofl.importer.source import SourceIterable, URLExecutableSource
+from sofl.shared import _
 
 
 class BottlesSourceIterable(SourceIterable):

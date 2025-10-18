@@ -150,7 +150,7 @@ class Store:
                 game.connect(signal, manager.run)
 
         # Add the game to the store
-        if not game.base_source in self.source_games:
+        if game.base_source not in self.source_games:
             self.source_games[game.base_source] = {}
         self.source_games[game.base_source][game.game_id] = game
 

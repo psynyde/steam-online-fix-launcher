@@ -25,7 +25,6 @@ from shutil import rmtree
 from sys import platform
 from typing import Any, Callable, Optional
 import os
-import subprocess
 
 from gi.repository import Adw, Gio, GLib, Gtk
 
@@ -45,6 +44,7 @@ from sofl.importer.source import Source
 from sofl.importer.steam_source import SteamSource
 from sofl.store.managers.sgdb_manager import SgdbManager
 from sofl.utils.create_dialog import create_dialog
+from sofl.shared import _
 
 
 @Gtk.Template(resource_path=shared.PREFIX + "/gtk/preferences.ui")
@@ -304,7 +304,7 @@ class SOFLPreferences(Adw.PreferencesDialog):
         self.__class__.is_open = is_open
 
     def get_switch(self, setting: str) -> Any:
-        return getattr(self, f'{setting.replace("-", "_")}_switch')
+        return getattr(self, f"{setting.replace('-', '_')}_switch")
 
     def bind_switches(self, settings: set[str]) -> None:
         for setting in settings:
@@ -518,7 +518,7 @@ class SOFLPreferences(Adw.PreferencesDialog):
         try:
             # Try to get the value if the key exists
             current_path = shared.schema.get_string("online-fix-install-path")
-        except GLib.Error as e:
+        except GLib.Error:
             # If the key does not exist, set the default value
             default_path = str(Path(shared.home) / "Games" / "Online-Fix")
             shared.schema.set_string("online-fix-install-path", default_path)
