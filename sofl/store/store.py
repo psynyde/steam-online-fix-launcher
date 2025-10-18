@@ -107,6 +107,7 @@ class Store:
                 shared.win.toasts[(game, undo)].dismiss()
                 shared.win.toasts.pop((game, undo))
             except KeyError:
+                # Toast was already dismissed
                 pass
 
     def add_game(

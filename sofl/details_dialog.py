@@ -366,8 +366,8 @@ class DetailsDialog(Adw.Dialog):
                 with Image.open(path) as image:
                     if getattr(image, "is_animated", False):
                         new_path = convert_cover(path)
-            except UnidentifiedImageError:
-                pass
+            except UnidentifiedImageError as e:
+                logging.debug("Unidentified image format for %s", path, exc_info=e)
             except FileNotFoundError as e:
                 GLib.idle_add(
                     show_error_dialog, _("Error"), f"File not found: {str(e)}"

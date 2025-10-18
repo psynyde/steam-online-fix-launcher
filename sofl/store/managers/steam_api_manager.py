@@ -17,6 +17,8 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+import logging
+
 from requests.exceptions import HTTPError, SSLError
 from urllib3.exceptions import ConnectionError as Urllib3ConnectionError
 
@@ -51,7 +53,8 @@ class SteamAPIManager(AsyncManager):
         # Get online metadata
         try:
             online_data = self.steam_api_helper.get_api_data(appid=appid)
-        except (SteamNotAGameError, SteamGameNotFoundError):
+        except (SteamNotAGameError, SteamGameNotFoundError) as error:
+            logging.debug("Game %s not found on Steam API, blacklisting", game.name, exc_info=error)
             game.data.update_values({"blacklisted": True})
         else:
             game.data.update_values(online_data)

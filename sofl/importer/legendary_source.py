@@ -61,8 +61,8 @@ class LegendarySourceIterable(SourceIterable):
                 if image_entry["type"] == "DieselGameBoxTall":
                     data["online_cover_url"] = image_entry["url"]
                     break
-        except (JSONDecodeError, OSError, KeyError):
-            pass
+        except (JSONDecodeError, OSError, KeyError) as error:
+            logging.debug("Failed to load metadata for %s", app_name, exc_info=error)
 
         game = GameFactory.create_game(values)
         return (game, data)

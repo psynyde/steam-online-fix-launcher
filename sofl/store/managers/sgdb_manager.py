@@ -17,6 +17,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+import logging
 from json import JSONDecodeError
 
 from requests.exceptions import HTTPError, SSLError
@@ -26,7 +27,7 @@ from sofl.game import Game
 from sofl.store.managers.async_manager import AsyncManager
 from sofl.store.managers.cover_manager import CoverManager
 from sofl.store.managers.steam_api_manager import SteamAPIManager
-from sofl.utils.steamgriddb import SgdbAuthError, SgdbHelper
+from sofl.utils.steamgriddb import SgdbAuthError, SgdbGameNotFound, SgdbHelper
 from sofl.shared import _
 
 
@@ -47,3 +48,6 @@ class SgdbManager(AsyncManager):
                 _("Couldn't Authenticate SteamGridDB"),
                 _("Verify your API key in preferences"),
             ) from error
+        except SgdbGameNotFound:
+            # Game not found on SteamGridDB, skip
+            logging.debug("Game %s not found on SteamGridDB, skipping cover update", game.name)
