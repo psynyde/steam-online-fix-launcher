@@ -42,7 +42,7 @@
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
             pyright
-            black
+            ruff
             (python3.withPackages pythonPackages)
 
             meson
@@ -62,7 +62,8 @@
           projectRootFile = "flake.nix";
           programs = {
             nixfmt.enable = true;
-            black.enable = true;
+            ruff-check.enable = true;
+            ruff-format.enable = true;
             meson.enable = true;
           };
         };
